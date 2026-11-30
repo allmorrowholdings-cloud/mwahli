@@ -2,7 +2,7 @@
   "id": "/aRed/",
   "name": "aRed | Allmorrow",
   "short_name": "aRed",
-  "start_url": "/aRed/home",
+  "start_url": "/aRed/app-welcome",
   "scope": "/aRed/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -20,6 +20,16 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Send a letter",
+      "url": "/aRed/studio/editor?tool=love-letter"
+    },
+    {
+      "name": "Virtual gifts",
+      "url": "/aRed/goodies"
     }
   ]
 }
