@@ -1,7 +1,7 @@
-import "./allmorrow-footer.css";
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import './allmorrow.css';
+import "./allmorrow-footer.css";
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.allmorrow.com'),
   title: { default: 'aRed | Love, made intentional | Allmorrow', template: '%s | aRed' },
