@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 import {softButton} from './client-kit';
 import type {SurpriseStyle} from '@/lib/surprise-styles';
 import './gift-scenes.css';
+import {PremiumGift, isPremiumGift} from './premium-gifts';
 
 export type Surprise={name:string;occasion:string;note:string;gift:string};
 const envelope='/aRed/brand/mwahli-envelope-hero.webp';
@@ -96,6 +97,7 @@ function FoldedLetter({data}:{data:Surprise}){
 
 const scenes={tree:WishingTree,parcels:Parcels,evening:Evening,film:MotionNote,folded:FoldedLetter};
 export function GiftScene({style,data}:{style:SurpriseStyle;data:Surprise}){
+  if (isPremiumGift(style)) return <PremiumGift key={style} style={style} data={data}/>;
   const Scene=scenes[style];
   return <section className="gift-scene"><h1>For {data.name}</h1><Scene data={data}/></section>;
 }
