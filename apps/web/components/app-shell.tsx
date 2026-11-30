@@ -5,7 +5,7 @@ import {Brand} from './brand';
 import {ThemeToggle} from './theme-toggle';
 import {Icon} from './icons';
 
-const nav=[['/home','Home','home'],['/studio','Studio','spark'],['/gifts','Gifts','gift']] as const;
+const nav=[['/home','Home','home'],['/','Create','spark'],['/gifts','Gifts','gift']] as const;
 const exploreGroups=[
   {label:'Create & celebrate',items:[['/creators','Creators','Commission a human-made piece'],['/capsule','Capsule','Schedule something for later']]},
   {label:'Send & support',items:[['/local','Local fulfilment','Make it happen near them'],['/surprise','Surprise','Ask for a detail without spoiling it']]},
@@ -20,7 +20,7 @@ export function AppShell({children, guest = false}:{children:React.ReactNode; gu
       <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-3 px-5 py-4 lg:px-8">
         <Brand href="/"/>
         <nav className="flex items-center gap-4 text-sm font-semibold">
-          <Link href="/studio">Studio</Link>
+          <Link href="/">Create</Link>
           <Link href="/login">Sign in</Link>
         </nav>
       </div>

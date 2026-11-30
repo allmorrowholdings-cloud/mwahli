@@ -9,7 +9,7 @@ import { Empty } from './module-frame';
 type Person={id:string;name:string;relationship_label:string};
 type Moment={id:string;title:string;kind:string;occurs_at?:string|null;person_name?:string|null};
 const lanes=[
-  {label:'Make something',desc:'Build a jar, letter, room, cards, timeline or private reveal.',href:'/studio',icon:'spark' as const,tone:'bg-wine text-cream'},
+  {label:'Make something',desc:'Build a jar, letter, room, cards, timeline or private reveal.',href:'/',icon:'spark' as const,tone:'bg-wine text-cream'},
   {label:'Send something',desc:'Choose a thoughtful gift or local add-on after choosing the person.',href:'/gifts',icon:'gift' as const,tone:'bg-honey-light text-ink'},
 ];
 const momentKinds=['just_because','birthday','anniversary','achievement','care','grief','repair','future'];
@@ -30,7 +30,7 @@ export function HomeDashboard(){
       </div>
     </div>
     <section className="mt-12"><div className="grid gap-4 lg:grid-cols-3">{lanes.map(x=><Link href={x.href} key={x.label} className={`group rounded-sheet p-6 shadow-soft transition hover:-translate-y-1 ${x.tone}`}><span className="grid h-12 w-12 place-items-center rounded-full bg-white/15"><Icon name={x.icon}/></span><h2 className="mt-10 font-serif text-3xl">{x.label}</h2><p className="mt-2 max-w-sm text-sm leading-6 opacity-75">{x.desc}</p><span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold">Open <Icon name="arrow"/></span></Link>)}</div></section>
-    <section className="mt-14"><Card><div className="flex items-end justify-between gap-4"><div><Eyebrow>Upcoming moments</Eyebrow><h2 className="font-serif text-3xl text-wine dark:text-cream">Only after the feeling</h2></div><CTA href="/moments" variant="light">All moments</CTA></div><div className="mt-5 divide-y divide-wine/10 dark:divide-white/10">{upcoming.length?upcoming.map(m=><div key={m.id} className="grid gap-2 py-4 sm:grid-cols-[1fr_auto_auto] sm:items-center"><b className="text-sm">{m.person_name?`${m.person_name} · `:''}{m.title}</b><span className="text-xs text-cocoa dark:text-cream/50">{m.occurs_at?new Date(m.occurs_at).toLocaleString():m.kind}</span><Link href="/studio" className="rounded-full bg-petal px-4 py-2 text-xs font-semibold text-wine dark:bg-white/5 dark:text-honey">Make something</Link></div>):<Empty title="No upcoming moments" body="Add a date when it matters. Just-because actions never need one."/>}</div></Card>
+    <section className="mt-14"><Card><div className="flex items-end justify-between gap-4"><div><Eyebrow>Upcoming moments</Eyebrow><h2 className="font-serif text-3xl text-wine dark:text-cream">Only after the feeling</h2></div><CTA href="/moments" variant="light">All moments</CTA></div><div className="mt-5 divide-y divide-wine/10 dark:divide-white/10">{upcoming.length?upcoming.map(m=><div key={m.id} className="grid gap-2 py-4 sm:grid-cols-[1fr_auto_auto] sm:items-center"><b className="text-sm">{m.person_name?`${m.person_name} · `:''}{m.title}</b><span className="text-xs text-cocoa dark:text-cream/50">{m.occurs_at?new Date(m.occurs_at).toLocaleString():m.kind}</span><Link href="/" className="rounded-full bg-petal px-4 py-2 text-xs font-semibold text-wine dark:bg-white/5 dark:text-honey">Make something</Link></div>):<Empty title="No upcoming moments" body="Add a date when it matters. Just-because actions never need one."/>}</div></Card>
     </section>
   </>
 }

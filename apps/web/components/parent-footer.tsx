@@ -22,7 +22,7 @@ export function ParentFooter() {
       {
         title: "aRed",
         links: [
-          ["Studio", "/studio"],
+          ["Virtual gifts", "/goodies"],
           ["Sign in", "/login"]
         ]
       }
