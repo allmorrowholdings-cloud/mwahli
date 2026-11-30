@@ -1,3 +1,4 @@
+import "./allmorrow-footer.css";
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import './allmorrow.css';

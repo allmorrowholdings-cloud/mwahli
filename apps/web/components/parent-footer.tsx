@@ -1,3 +1,31 @@
-import Link from 'next/link';
-const products=['aWork','aBook','aGreen','aSecure','aGames','aBeauty','aCommerce','aStyle','aLearn','aRed','aAwards','aTravels','aMax','aGrow','aHealth'];
-export function ParentFooter(){return <footer className="ared-footer"><div><h2>Our products</h2><nav aria-label="Allmorrow products" className="ared-footer-products">{products.map(name=><a key={name} href={'https://www.allmorrow.com/'+name+(name==='aWork'||name==='aRed'?'':'/')}>{name}</a>)}</nav></div><div className="ared-footer-line"><h2>aRed</h2><nav aria-label="aRed"><Link href="/studio">Studio</Link><Link href="/gifts">Gifts</Link><Link href="/capsule">Capsule</Link><Link href="/login">Sign in</Link></nav></div><div className="ared-footer-line"><h2>Discover</h2><nav aria-label="Discover">{[['All products','products/'],['About','about/'],['Install apps','apps/'],['Contact','contact/']].map(([label,path])=><a key={path} href={'https://www.allmorrow.com/'+path}>{label}</a>)}</nav></div><div className="ared-footer-line ared-footer-brand"><a href="https://www.allmorrow.com/" aria-label="Allmorrow home"><img src="/aRed/brand/allmorrow-logo.png" width={40} height={40} alt=""/></a><small>© {new Date().getFullYear()} Allmorrow Holdings Ltd.</small></div></footer>}
+import { AllmorrowFooter } from "./allmorrow-footer";
+
+export function ParentFooter() {
+  return (
+    <AllmorrowFooter groups={[
+      {
+        title: "Studio",
+        links: [
+          ["Write a letter", "/studio/editor?tool=love-letter"],
+          ["Memory Jar", "/studio/editor?tool=memory-jar"],
+          ["Art4U", "/studio/editor?tool=art4u"]
+        ]
+      },
+      {
+        title: "Gifts",
+        links: [
+          ["Explore gifts", "/gifts"],
+          ["Creators", "/creators"],
+          ["Capsule", "/capsule"]
+        ]
+      },
+      {
+        title: "aRed",
+        links: [
+          ["Studio", "/studio"],
+          ["Sign in", "/login"]
+        ]
+      }
+    ]}/>
+  );
+}
