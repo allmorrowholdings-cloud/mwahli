@@ -6,7 +6,11 @@ export const metadata: Metadata = {
   title: { default: 'aRed | Love, made intentional | Allmorrow', template: '%s | aRed' },
   description: 'Create personal letters, memory jars, artwork and meaningful gifts with aRed from Allmorrow.',
   manifest: '/aRed/manifest.webmanifest',
-  icons: { icon: '/aRed/brand/allmorrow-icon-512.png', apple: '/aRed/brand/allmorrow-icon-192.png' },
+  icons: {
+    icon: 'https://www.allmorrow.com/favicon-rounded.png',
+    shortcut: 'https://www.allmorrow.com/favicon-rounded.png',
+    apple: 'https://www.allmorrow.com/favicon-rounded.png'
+  },
   applicationName: 'aRed',
   robots: {index:false,follow:false},
 };

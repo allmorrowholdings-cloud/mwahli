@@ -1,4 +1,4 @@
-import Link from 'next/link';import {Brand} from '@/components/brand';
+import Link from 'next/link';
 import {getSession} from '@/lib/session';
 import '../public/brand/homepage.css';
 import {ParentNavigation} from '@/components/parent-navigation';
@@ -20,9 +20,9 @@ export default async function Landing(){
 const signedIn = Boolean(await getSession({allowLocalPreview: false}));
 
 return <main className="mwahli-cinematic"><ParentNavigation/>
-<header className="mwahli-public-nav"><Brand href={signedIn ? "/home" : "/"}/><div className="nav-actions">{!signedIn && <Link href="/login">Sign in</Link>}<Link className="send-love" href="/studio">Send love</Link></div></header>
+
 <section className="cinematic-hero mwahli-textured">
-  <div className="hero-copy-new"><h1>Love, made<br/>intentional.</h1><div className="hero-actions"><Link href="/studio" className="primary-love">Start creating</Link></div></div>
+  <div className="hero-copy-new"><h1>Love, made<br/>intentional.</h1><div className="hero-actions"><Link href="/studio" className="primary-love">Start creating</Link>{signedIn ? <Link href="/home" className="watch-link">My account</Link> : <Link href="/login" className="watch-link">Sign in</Link>}</div></div>
   <img className="home-hero-art" fetchPriority="high" src="/aRed/brand/mwahli-envelope-hero.webp" alt="Cream envelope wrapped in a burgundy ribbon with a jeweled heart"/>
 </section>
 <section className="home-studio" aria-label="aRed Studio">
