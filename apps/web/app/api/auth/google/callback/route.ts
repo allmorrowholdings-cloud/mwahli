@@ -12,11 +12,11 @@ export async function GET(req:Request){
   const code=requestUrl.searchParams.get('code');
   const state=requestUrl.searchParams.get('state');
   const store=await cookies();
-  const expected=store.get('mwahli_google_state')?.value;
-  store.delete('mwahli_google_state');
+  const expected=store.get('ared_google_state')?.value;
+  store.set('ared_google_state','',{path:'/aRed',httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',maxAge:0});
   const appUrl=process.env.APP_URL||requestUrl.origin;
-  if(!code||!state||!expected||!timingSafeEqual(state,expected))return NextResponse.redirect(new URL('/login?error=oauth_state',appUrl));
-  if(!process.env.AUTH_GOOGLE_CLIENT_ID||!process.env.AUTH_GOOGLE_CLIENT_SECRET||!process.env.AUTH_GOOGLE_REDIRECT_URI||!process.env.DATABASE_URL)return NextResponse.redirect(new URL('/login?error=google_not_configured',appUrl));
+  if(!code||!state||!expected||!timingSafeEqual(state,expected))return NextResponse.redirect(new URL('/aRed/login?error=oauth_state',appUrl));
+  if(!process.env.AUTH_GOOGLE_CLIENT_ID||!process.env.AUTH_GOOGLE_CLIENT_SECRET||!process.env.AUTH_GOOGLE_REDIRECT_URI||!process.env.DATABASE_URL)return NextResponse.redirect(new URL('/aRed/login?error=google_not_configured',appUrl));
 
   try{
     const tokenResponse=await fetch('https://oauth2.googleapis.com/token',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({code,client_id:process.env.AUTH_GOOGLE_CLIENT_ID,client_secret:process.env.AUTH_GOOGLE_CLIENT_SECRET,redirect_uri:process.env.AUTH_GOOGLE_REDIRECT_URI,grant_type:'authorization_code'})});
@@ -35,11 +35,11 @@ export async function GET(req:Request){
       await query('insert into app_user (id,email,password_hash,role,display_name,email_verified_at) values ($1,$2,$3,$4,$5,now())',[id,profile.email.toLowerCase(),hashPassword(randomToken(48)),'shopper',profile.name||null]);
       user={id,role:'shopper'};
     }
-    const response=NextResponse.redirect(new URL(roleHome(user.role),appUrl));
+    const response=NextResponse.redirect(new URL("/aRed"+roleHome(user.role),appUrl));
     await attachSessionCookie(response,user);
     return response;
   }catch(error){
     console.error('Google OAuth failed',error);
-    return NextResponse.redirect(new URL('/login?error=oauth_failed',appUrl));
+    return NextResponse.redirect(new URL('/aRed/login?error=oauth_failed',appUrl));
   }
 }

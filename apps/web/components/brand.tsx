@@ -1,6 +1,4 @@
 import Link from 'next/link';
 export function Brand({href='/home'}:{href?:string}) {
-  return <Link href={href} className="mwahli-brand mwahli-brand-exact" aria-label="MWAHLI home">
-    <img className="mwahli-brand-logo-exact" src="/brand/mwahli-logo-exact-transparent.webp" alt="MWAHLI — Love, made felt."/>
-  </Link>
+  return <Link href={href} className="ared-brand" aria-label="aRed home"><img src="/aRed/brand/allmorrow-logo.png" width={40} height={40} alt="Allmorrow"/><span>aRed</span></Link>
 }

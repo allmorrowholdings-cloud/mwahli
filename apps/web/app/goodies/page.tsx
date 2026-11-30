@@ -51,7 +51,7 @@ export default function Goodies(){
     </>}
     {ready&&(error?<p role="alert">{error}</p>:received&&style?<GiftScene data={received} style={style}/>:received?<section className="mt-8 rounded-3xl bg-petal p-8 text-center text-wine" aria-live="polite">
       <p>{received.occasion}</p><h1 className="my-4 break-words font-serif text-4xl">For {received.name}</h1>
-      {step===0&&<img className="mx-auto mb-4 w-44" src="/brand/mwahli-envelope-hero.webp" alt="Burgundy ribbon envelope"/>}
+      {step===0&&<img className="mx-auto mb-4 w-44" src="/aRed/brand/mwahli-envelope-hero.webp" alt="Burgundy ribbon envelope"/>}
       {step>0&&<p className="my-6 whitespace-pre-wrap break-words">{received.note}</p>}
       {step===2&&<div className="rounded-2xl bg-white p-5"><h2 className="font-serif text-2xl">Your gift</h2><p className="mt-2 whitespace-pre-wrap break-words">{received.gift}</p></div>}
       <button className={softButton+' mt-5'} onClick={()=>setStep((step+1)%3)}>{['Open your goodie','Unwrap your gift','Open again'][step]}</button>

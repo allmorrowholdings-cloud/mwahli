@@ -7,7 +7,7 @@ export async function queueEmailVerification(userId:string,email:string){
   await query("update email_verification_token set consumed_at=now() where user_id=$1 and consumed_at is null",[userId]);
   await query("insert into email_verification_token (user_id,token_hash,expires_at) values ($1,$2,now()+interval '24 hours')",[userId,sha256(token)]);
   const appUrl=process.env.APP_URL||'http://localhost:3000';
-  await sendEmail({to:email,subject:'Verify your MWAHLI email',html:`<p>Confirm this email for your MWAHLI account.</p><p><a href="${appUrl}/verify-email?token=${encodeURIComponent(token)}">Verify email</a></p><p>This link expires in 24 hours.</p>`});
+  await sendEmail({to:email,subject:'Verify your aRed email',html:`<p>Confirm this email for your aRed account.</p><p><a href="${appUrl}/verify-email?token=${encodeURIComponent(token)}">Verify email</a></p><p>This link expires in 24 hours.</p>`});
   return token;
 }
 

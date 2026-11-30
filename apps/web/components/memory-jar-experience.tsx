@@ -9,11 +9,11 @@ const animalAsset=(animal?:string,gender?:string)=>{
   const a=(animal||'').toLowerCase();
   if (!['bunny','cat','dog','fox','giraffe','koala','lion','panda'].includes(a)) return '';
   const g=gender==='male'?'male':'female';
-  if(a==='giraffe'&&g==='male') return '/studio/animals/male-giraffee.webp';
-  return `/studio/animals/${g}-${a}.webp`;
+  if(a==='giraffe'&&g==='male') return '/aRed/studio/animals/male-giraffee.webp';
+  return `/aRed/studio/animals/${g}-${a}.webp`;
 };
 
-const heartAsset=(label?:string)=>{const k=(label||'').toLowerCase();return ['honey','blush','tangerine'].includes(k)?`/studio/hearts/${k}-ball.webp`:''};
+const heartAsset=(label?:string)=>{const k=(label||'').toLowerCase();return ['honey','blush','tangerine'].includes(k)?`/aRed/studio/hearts/${k}-ball.webp`:''};
 
 export function MemoryJarExperience({data,compact=false}:{data:MemoryJarData;compact?:boolean}){
   const [phase,setPhase]=useState<'jar'|'countdown'|'choices'|'done'>('jar');
@@ -41,7 +41,7 @@ export function MemoryJarExperience({data,compact=false}:{data:MemoryJarData;com
     <div className="mj-ambient" aria-hidden="true"/>
     <div className="mj-title"><h2 className="mj-instructions" aria-live="polite">{phase==='jar'?'Tap the jar to begin.':phase==='countdown'?'Ready…':phase==='choices'?(data.revealCount-chosen.length===2?'You may choose two memories.':'You may choose one memory.'):'Your memories, revealed.'}</h2></div>
     {(phase==='jar'||phase==='countdown')&&<button type="button" className={`mj-jar-button ${phase==='countdown'?'is-shaking':''}`} onClick={launch} aria-label="Open the Memory Jar">
-      <img src={data.mode==='animals'?'/studio/jars/animal-jar.webp':'/studio/jars/color-jar.webp'} alt="MWAHLI Memory Jar"/>
+      <img src={data.mode==='animals'?'/aRed/studio/jars/animal-jar.webp':'/aRed/studio/jars/color-jar.webp'} alt="aRed Memory Jar"/>
       {phase==='countdown'&&<span className="mj-count">{count}</span>}
     </button>}
     {(phase==='choices'||phase==='done')&&<div className={`mj-choice-line ${phase==='done'?'is-finished':''}`}>
@@ -59,13 +59,13 @@ export function MemoryJarExperience({data,compact=false}:{data:MemoryJarData;com
         <div className="brain-card-inner">
           {m.text&&<p>{m.text}</p>}
           {m.attachments?.map((a,i)=><figure className="brain-media" key={`${a.name}-${i}`}>
-            {a.kind==='video'?<video controls playsInline preload="metadata" src={a.dataUrl}/>:<img src={a.dataUrl} alt={a.caption||a.name}/>} 
+            {a.kind==='video'?<video controls playsInline preload="metadata" src={a.dataUrl}/>:<img src={a.dataUrl} alt={a.caption||a.name}/>}
             {(a.caption||m.caption)&&<figcaption>{a.caption||m.caption}</figcaption>}
           </figure>)}
           {!m.attachments?.length&&m.caption&&<small>{m.caption}</small>}
         </div>
       </article>)}
     </div>}
-    {data.watermark!==false&&<div className="mj-watermark"><img src="/brand/mwahli-logo-exact-transparent.webp" alt="MWAHLI"/></div>}
+    {data.watermark!==false&&<div className="mj-watermark"><img src="/aRed/brand/allmorrow-logo.png" alt="aRed"/></div>}
   </section>
 }

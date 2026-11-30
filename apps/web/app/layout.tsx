@@ -1,15 +1,16 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-
+import './allmorrow.css';
 export const metadata: Metadata = {
-  title: { default: 'Love made felt', template: '%s · MWAHLI' },
-  description: 'Love made felt',
-  manifest: '/manifest.webmanifest',
-  icons: { icon: '/brand/mwahli-fav-512.png', shortcut: '/brand/mwahli-fav-512.png', apple: '/brand/mwahli-fav-512.png' },
-  applicationName: 'MWAHLI — The Love OS'
+  metadataBase: new URL('https://www.allmorrow.com'),
+  title: { default: 'aRed | Love, made intentional | Allmorrow', template: '%s | aRed' },
+  description: 'Create personal letters, memory jars, artwork and meaningful gifts with aRed from Allmorrow.',
+  manifest: '/aRed/manifest.webmanifest',
+  icons: { icon: '/aRed/brand/allmorrow-icon-512.png', apple: '/aRed/brand/allmorrow-icon-192.png' },
+  applicationName: 'aRed',
+  robots: {index:false,follow:false},
 };
-export const viewport: Viewport = { themeColor: '#211219', colorScheme: 'light dark' };
-
+export const viewport: Viewport = { themeColor: '#070707', colorScheme: 'light dark' };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><body>{children}<script dangerouslySetInnerHTML={{__html:`if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}`}} /></body></html>;
+  return <html lang="en" suppressHydrationWarning><body>{children}<script dangerouslySetInnerHTML={{__html:`try{document.documentElement.classList.toggle('dark',localStorage.getItem('ared-theme')==='dark')}catch{};if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/aRed/sw.js',{scope:'/aRed/'}).catch(()=>{}))}`}} /></body></html>;
 }

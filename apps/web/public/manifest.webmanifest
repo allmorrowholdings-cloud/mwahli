@@ -1,14 +1,22 @@
 {
-  "name": "MWAHLI",
-  "short_name": "MWAHLI",
-  "start_url": "/home",
+  "id": "/aRed/",
+  "name": "aRed | Allmorrow",
+  "short_name": "aRed",
+  "start_url": "/aRed/home",
+  "scope": "/aRed/",
   "display": "standalone",
-  "background_color": "#211219",
-  "theme_color": "#211219",
-  "description": "Start with a person. Make something, send something, or show up for them.",
+  "background_color": "#ffffff",
+  "theme_color": "#070707",
+  "description": "Create meaningful letters, memories and gifts.",
   "icons": [
     {
-      "src": "/brand/mwahli-fav-512.png",
+      "src": "/aRed/brand/allmorrow-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/aRed/brand/allmorrow-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

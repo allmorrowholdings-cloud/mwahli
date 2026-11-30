@@ -23,6 +23,6 @@ export async function POST(req:Request){
   const tokenHash=crypto.createHash('sha256').update(token).digest('hex');
   await query('insert into password_reset_token (user_id,token_hash,expires_at) values ($1,$2,now()+interval \'30 minutes\')',[user.id,tokenHash]);
   const appUrl=process.env.APP_URL||'http://localhost:3000';
-  try{await sendEmail({to:email,subject:'Reset your MWAHLI password',html:`<p>A password reset was requested for your MWAHLI account.</p><p><a href="${appUrl}/reset-password?token=${encodeURIComponent(token)}">Reset password</a></p><p>This link expires in 30 minutes. If this was not you, ignore this email.</p>`})}catch(error){console.error('Password recovery email failed',error)}
+  try{await sendEmail({to:email,subject:'Reset your aRed password',html:`<p>A password reset was requested for your aRed account.</p><p><a href="${appUrl}/reset-password?token=${encodeURIComponent(token)}">Reset password</a></p><p>This link expires in 30 minutes. If this was not you, ignore this email.</p>`})}catch(error){console.error('Password recovery email failed',error)}
   return NextResponse.json(generic);
 }

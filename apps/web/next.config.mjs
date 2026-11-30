@@ -24,10 +24,19 @@ const securityHeaders = [
 ];
 
 export default {
+  basePath: '/aRed',
   output: 'standalone',
   compress: true,
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    if (process.env.ARED_LEGACY_REDIRECT !== 'true') return [];
+    const has = [{type:'host', value:'mwahli.allmorrow.com'}];
+    return [
+      {source:'/aRed/:path*',destination:'https://www.allmorrow.com/aRed/:path*',basePath:false,has,permanent:false},
+      {source:'/:path*',destination:'https://www.allmorrow.com/aRed/:path*',basePath:false,has,permanent:false}
+    ];
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   }

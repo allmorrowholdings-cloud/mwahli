@@ -3,8 +3,8 @@ import { query } from './db';
 
 export function passkeyConfig(){
   const rpID=process.env.AUTH_PASSKEY_RP_ID||new URL(process.env.APP_URL||'http://localhost:3000').hostname;
-  const origin=process.env.AUTH_PASSKEY_ORIGIN||process.env.APP_URL||'http://localhost:3000';
-  const rpName=process.env.AUTH_PASSKEY_RP_NAME||'MWAHLI';
+  const origin=new URL(process.env.AUTH_PASSKEY_ORIGIN||process.env.APP_URL||'http://localhost:3000').origin;
+  const rpName=process.env.AUTH_PASSKEY_RP_NAME||'aRed';
   return {rpID,origin,rpName};
 }
 export async function registrationOptions(userId:string,email:string,displayName?:string|null){

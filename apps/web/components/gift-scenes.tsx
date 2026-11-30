@@ -5,8 +5,8 @@ import type {SurpriseStyle} from '@/lib/surprise-styles';
 import './gift-scenes.css';
 
 export type Surprise={name:string;occasion:string;note:string;gift:string};
-const envelope='/brand/mwahli-envelope-hero.webp';
-const parcel='/brand/mwahli-possibilities-gift.webp';
+const envelope='/aRed/brand/mwahli-envelope-hero.webp';
+const parcel='/aRed/brand/mwahli-possibilities-gift.webp';
 
 function WishingTree({data}:{data:Surprise}){
   const [growing,setGrowing]=useState(false);
@@ -26,8 +26,8 @@ function WishingTree({data}:{data:Surprise}){
 function Parcels({data}:{data:Surprise}){
   const [opened,setOpened]=useState<number[]>([]);
   const items=[
-    ['For you',data.name,envelope],['The occasion',data.occasion,'/brand/mwahli-card-capsule.webp'],
-    ['A little note',data.note,'/brand/mwahli-card-creators.webp'],['Your gift',data.gift,parcel]
+    ['For you',data.name,envelope],['The occasion',data.occasion,'/aRed/brand/mwahli-card-capsule.webp'],
+    ['A little note',data.note,'/aRed/brand/mwahli-card-creators.webp'],['Your gift',data.gift,parcel]
   ];
   return <div className="parcel-grid">{items.map(([label,message,image],i)=>{
     const open=opened.includes(i);

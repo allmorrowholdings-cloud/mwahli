@@ -21,7 +21,7 @@ function demoUser(email:string,password:string){
 }
 
 function otpauth(email:string,secret:string){
-  const issuer=process.env.AUTH_MFA_ISSUER||'MWAHLI';
+  const issuer=process.env.AUTH_MFA_ISSUER||'aRed';
   return `otpauth://totp/${encodeURIComponent(issuer)}:${encodeURIComponent(email)}?secret=${secret}&issuer=${encodeURIComponent(issuer)}&digits=6&period=30`;
 }
 
@@ -67,7 +67,7 @@ export async function POST(req:Request){
       user=r.rows[0]||null;
       if(user&&process.env.AUTH_EMAIL_VERIFICATION_REQUIRED==='true'){
         try{await queueEmailVerification(user.id,email)}catch(error){console.error('Verification email failed',error);return json({error:'Account created, but the verification email could not be sent. Try resend verification.'},503)}
-        return json({ok:true,emailVerificationRequired:true,message:'Check your email to verify your MWAHLI account.'},201);
+        return json({ok:true,emailVerificationRequired:true,message:'Check your email to verify your aRed account.'},201);
       }
     }catch{return json({error:'That email is already in use or cannot be registered.'},409)}
   }else{
@@ -95,7 +95,7 @@ export async function POST(req:Request){
   const destination=roleHome(user.role);
   const mobile=req.headers.get('x-mwahli-client')==='mobile';
   const response=nativeForm&&!mobile
-    ? NextResponse.redirect(new URL(destination,req.url),303)
+    ? NextResponse.redirect(new URL("/aRed"+destination,process.env.APP_URL||req.url),303)
     : json({ok:true,role:user.role,redirect:destination,mobileToken:undefined});
   const token=await attachSessionCookie(response,{id:user.id,role:user.role,mfa:!admin||!!user.mfa_enrolled_at});
   if(mobile)return json({ok:true,role:user.role,redirect:destination,mobileToken:token});

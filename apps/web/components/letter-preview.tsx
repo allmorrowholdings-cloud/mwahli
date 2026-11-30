@@ -5,7 +5,7 @@ const ink = ['#6f173a','#6f173a','#f4d98f','#6f173a','#425346'];
 
 export async function renderLetter(canvas: HTMLCanvasElement, template: number, text: string, signOff: string) {
   const paper = new Image();
-  paper.src = `/studio/letters/${stationery[template]}.webp`;
+  paper.src = `/aRed/studio/letters/${stationery[template]}.webp`;
   await paper.decode();
   canvas.width = paper.naturalWidth;
   canvas.height = paper.naturalHeight;
