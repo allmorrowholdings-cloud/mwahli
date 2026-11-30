@@ -8,9 +8,9 @@ export const metadata: Metadata = {
   description: 'Create personal letters, memory jars, artwork and meaningful gifts with aRed from Allmorrow.',
   manifest: '/aRed/manifest.webmanifest',
   icons: {
-    icon: 'https://www.allmorrow.com/favicon-rounded.png',
-    shortcut: 'https://www.allmorrow.com/favicon-rounded.png',
-    apple: 'https://www.allmorrow.com/favicon-rounded.png'
+    icon: [{ url: "https://www.allmorrow.com/favicon-rounded.png", type: "image/png", sizes: "256x256" }],
+    shortcut: "https://www.allmorrow.com/favicon-rounded.png",
+    apple: "https://www.allmorrow.com/favicon-rounded.png",
   },
   applicationName: 'aRed',
   robots: {index:false,follow:false},
